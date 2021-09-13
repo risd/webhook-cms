@@ -103,6 +103,21 @@ export default function dataFromControls (controls) {
       } else {
         value = [];
       }
+
+      // remove rows that only have empty ( undefined | null ) key values
+      value = value.filter( function filterEmptyRows ( row ) {
+        var fields = Object.keys( row )
+        var totalFieldCount = fields.length
+        var emptyFieldCount = 0
+        fields.forEach( function ( field ) {
+          if ( row[ field ] === undefined || row[ field ] === null ) {
+            emptyFieldCount += 1
+          }
+        } )
+        // keep only rows that have more total fields than empty fields
+        return totalFieldCount > emptyFieldCount
+      } )
+      
       break;
 
     }
