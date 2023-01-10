@@ -21,6 +21,10 @@
     "type": "git",
     "url": "git://github.com/stefanpenner/ember-app-kit.git"
   },
+  "engines": {
+    "node": "^6.12.3",
+    "npm": "^5.6.0"
+  },
   "author": "Webhook",
   "license": "MIT",
   "devDependencies": {
