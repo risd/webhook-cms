@@ -18,4 +18,6 @@ Thumbs.db
 npm-debug.log
 
 .cloudstorage.key
-.env
+.env*
+
+/releases/*
