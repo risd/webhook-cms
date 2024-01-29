@@ -60,10 +60,10 @@ export default Ember.ArrayController.extend({
     inviteEmail = inviteEmail.toLowerCase();
 
     var data = {
-      userid     : inviteEmail,
-      from_userid: currentEmail,
-      siteref    : siteName,
-      id         : uniqueId()
+      userId: inviteEmail,
+      fromUser: currentEmail,
+      siteName: siteName,
+      id: uniqueId(),
     };
 
     window.ENV.firebaseRoot.ref('management/commands/invite').push(data, function (err) {
