@@ -1,3 +1,5 @@
+@use 'sass:color'
+
 // ------------------------------------------------------------
 // WEBHOOK FORM-BUILDER
 // ------------------------------------------------------------
@@ -100,7 +102,7 @@
     padding: $base-line-height / 8
   dd a
     display: block
-    background: darken($gray-dark,5%)
+    background-color: darken($gray-dark,5%)
     border-radius: 2px
     width: 100%
     padding: 4px
@@ -184,7 +186,7 @@
     color: $green
   label .icon-remove-sign:hover
     color: $red
-  input[type=text], textarea, input[type=number],
+  input[type=text], textarea, input[type=number]
     background: darken($gray-dark,5%)
     border-color: $gray-darker
     color: $text-light

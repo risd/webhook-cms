@@ -12,11 +12,17 @@ module.exports = {
     options: {
       precompile: false
     },
-    src: "app/templates/**/*.{hbs,hjs,handlebars}",
-    dest: "tmp/result/assets/templates.js"
+    files: {
+      "tmp/result/assets/templates.js": "app/templates/**/*.{hbs,hjs,handlebars}",
+    },
+    // src: "app/templates/**/*.{hbs,hjs,handlebars}",
+    // dest: "tmp/result/assets/templates.js"
   },
   dist: {
-    src: "<%= emberTemplates.debug.src %>",
-    dest: "<%= emberTemplates.debug.dest %>"
+    files: {
+      "<%= emberTemplates.debug.dest %>": "<%= emberTemplates.debug.src %>",
+    },
+    // src: "<%= emberTemplates.debug.src %>",
+    // dest: "<%= emberTemplates.debug.dest %>"
   }
 };

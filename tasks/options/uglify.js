@@ -1,5 +1,5 @@
 module.exports = {
   options: {
-    sourceMap: true
+    includeSources: true
   }
 };

@@ -8,11 +8,12 @@ var grunt = require('grunt'),
 var taskRequirements = {
   coffee: ['grunt-contrib-coffee'],
   compass: ['grunt-contrib-compass'],
-  sass: [['grunt-sass', 'grunt-contrib-sass']],
+  copy: ['@risd/grunt-es6-module-transpiler'],
+  sass: ['grunt-sass', '@risd/grunt-es6-module-transpiler'],
   less: ['grunt-contrib-less'],
   stylus: ['grunt-contrib-stylus'],
   embedFonts: ['grunt-embed-fonts'],
-  emberTemplates: ['grunt-ember-templates'],
+  emberTemplates: ['@risd/grunt-es6-module-transpiler', 'grunt-ember-templates'],
   emblem: ['grunt-emblem'],
   emberscript: ['grunt-ember-script'],
   imagemin: ['grunt-contrib-imagemin'],
@@ -20,8 +21,10 @@ var taskRequirements = {
   fancySprites: ['grunt-fancy-sprites'],
   autoprefixer: ['grunt-autoprefixer'],
   rev: ['grunt-rev'],
-  'validate-imports': ['grunt-es6-import-validate'],
-  yuidoc: ['grunt-contrib-yuidoc']
+  'validate-imports': ['@risd/grunt-es6-import-validate'],
+  yuidoc: ['grunt-contrib-yuidoc'],
+  transpile: ['@risd/grunt-es6-module-transpiler'],
+  preprocess: ['@risd/grunt-es6-module-transpiler', 'grunt-preprocess'],
 };
 
 // Task fallbacks
@@ -52,7 +55,7 @@ Helpers.isPackageAvailable = function(pkgNames) {
   return _.every(pkgNames, function(pkgNames) {
     if (!_.isArray(pkgNames)) { pkgNames = [pkgNames]; }
 
-    return _.any(pkgNames, function(pkgName) {
+    return _.some(pkgNames, function(pkgName) {
       return !!Helpers.pkg.devDependencies[pkgName];
     });
   });

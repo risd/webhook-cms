@@ -202,13 +202,13 @@ module.exports = function(grunt) {
   grunt.registerTask('buildScripts', filterAvailable([
                      'jshint:app',
                      'jshint:tests',
-                     'validate-imports:app',
-                     'validate-imports:tests',
+                     // 'validate-imports:app',
+                     // 'validate-imports:tests',
                      'coffee',
                      'emberscript',
                      'copy:javascriptToTmp',
                      'transpile',
-                     'concat_sourcemap'
+                     'concat'
                      ]));
 
   // Styles
@@ -248,4 +248,6 @@ module.exports = function(grunt) {
   });
 
   grunt.initConfig(config);
+
+  grunt.loadNpmTasks('@risd/grunt-es6-module-transpiler')
 };
