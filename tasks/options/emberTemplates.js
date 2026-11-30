@@ -5,6 +5,12 @@ module.exports = {
     templateBasePath: /app\//,
     templateFileExtensions: /\.(hbs|hjs|handlebars)/,
     templateRegistration: function(name, template) {
+      if (template.startsWith('Ember.HTMLBars.compile(')) {
+        template = template.replace(
+          'Ember.HTMLBars.compile(',
+          'Ember.Handlebars.compile('
+        )
+      }
       return grunt.config.process("define('<%= package.namespace %>/") + name + "', ['exports'], function(__exports__){ __exports__['default'] = " + template + "; });";
     }
   },

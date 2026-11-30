@@ -54,7 +54,14 @@ module.exports = {
       src: ['**'],
       dest: 'tmp/result/'
     }, {
-      src: ['vendor/**/*.js', 'vendor/**/*.css', 'node_modules/{firebase,@risd}/**/*.js', 'libs/firebase-auth-migrate.js'],
+      src: [
+        'vendor/**/*.js',
+        'vendor/**/*.css',
+        'node_modules/@risd/**/*.js',
+        'node_modules/firebase/firebase-app-compat.js',
+        'node_modules/firebase/firebase-auth-compat.js',
+        'node_modules/firebase/firebase-database-compat.js',
+      ],
       dest: 'tmp/result/'
     }, {
       src: ['config/environment.js', 'config/environments/production.js'],

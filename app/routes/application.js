@@ -369,16 +369,16 @@ export default Ember.Route.extend({
       };
       session.set('auth', firebaseAuth);
 
-      firebase.authMigrator().migrate().catch( migrateAuthError );
+      // firebase.authMigrator().migrate().catch( migrateAuthError );
 
       // triggers as Firebase first initializes the auth state.
       firebase.auth().onAuthStateChanged( initializedUser )
 
-      function clearLegacyAuth ( user ) {
-        if ( user ) {
-          firebase.authMigrator().clearLegacyAuth();
-        }
-      }
+      // function clearLegacyAuth ( user ) {
+      //   if ( user ) {
+      //     firebase.authMigrator().clearLegacyAuth();
+      //   }
+      // }
 
       function migrateAuthError ( error ) {
         console.log( error )
@@ -387,7 +387,7 @@ export default Ember.Route.extend({
       function initializedUser ( user ) {
         firebase.auth().onAuthStateChanged( function noop () {} )
         if ( user ) {
-          clearLegacyAuth( user )
+          // clearLegacyAuth( user )
           return successfullySignedIn( user )
         }
         else notSignedIn( user )
